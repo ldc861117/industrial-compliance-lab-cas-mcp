@@ -1,0 +1,34 @@
+{
+  "name": "cpsc-efiling-labscope-cas-multireg-mcp",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Apify Actor & MCP server for CPSC eFiling accredited lab scope checks and multi-region CAS chemical compliance lookups (EU REACH SVHC, CA Prop 65, US EPA TSCA 6(h) PBT).",
+  "main": "src/main.js",
+  "bin": {
+    "cpsc-efiling-labscope-cas-multireg-mcp": "./src/mcp_stdio.js"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "mcp": "node src/mcp_stdio.js",
+    "test": "node --test tests/parser.test.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "apify",
+    "mcp",
+    "cpsc",
+    "efiling",
+    "cas",
+    "reach-svhc",
+    "prop-65",
+    "tsca",
+    "compliance",
+    "pbt"
+  ],
+  "license": "MIT"
+}

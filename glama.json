@@ -1,0 +1,21 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "name": "cpsc-efiling-labscope-cas-multireg-mcp",
+  "description": "MCP server for CPSC eFiling lab accreditation scope verification and multi-region CAS chemical compliance screening across EU REACH SVHC, California Prop 65, and US EPA TSCA 6(h) PBT baseline lists.",
+  "author": "Industrial Compliance Contributors",
+  "license": "MIT",
+  "language": "JavaScript",
+  "runtime": "node",
+  "command": "node",
+  "args": ["src/mcp_stdio.js"],
+  "tools": [
+    {
+      "name": "check_cpsc_lab_scope",
+      "description": "Search CPSC-accepted testing laboratories and evaluate whether a lab covers required eFiling accreditation scope codes."
+    },
+    {
+      "name": "lookup_cas_multireg",
+      "description": "Validate CAS RN check digits and screen substances against EU REACH SVHC, CA Prop 65, and US EPA TSCA 6(h) PBT baseline lists with optional PubChem CID enrichment."
+    }
+  ]
+}

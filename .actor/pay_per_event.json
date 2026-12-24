@@ -1,0 +1,12 @@
+{
+  "cpsc-lab-scope-check": {
+    "eventTitle": "CPSC eFiling Lab Scope Verification",
+    "eventDescription": "Charged once per successful CPSC-accepted laboratory scope verification emitted to the dataset ($0.025 per check), including lab ID, accreditation scopes, matched/missing requirements, and risk flags.",
+    "eventPriceUsd": 0.025
+  },
+  "cas-multireg-lookup": {
+    "eventTitle": "Multi-Region CAS Chemical Compliance Lookup",
+    "eventDescription": "Charged once per validated CAS RN compliance record emitted to the dataset ($0.005 per lookup), checking EU REACH SVHC, California Prop 65, and US EPA TSCA 6(h) PBT baseline registries.",
+    "eventPriceUsd": 0.005
+  }
+}

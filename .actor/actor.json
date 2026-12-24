@@ -1,0 +1,71 @@
+{
+  "actorSpecification": 1,
+  "name": "cpsc-efiling-labscope-cas-multireg-mcp",
+  "title": "CPSC eFiling Lab Scope Check & Multi-Region CAS Compliance MCP",
+  "description": "Verify CPSC-accepted laboratory accreditation scopes for eFiling readiness and screen CAS Registry Numbers against EU REACH SVHC, California Prop 65, and US EPA TSCA 6(h) PBT baseline lists with optional PubChem enrichment.",
+  "seoTitle": "CPSC eFiling Lab Scope & REACH/Prop 65 CAS Check API / MCP",
+  "seoDescription": "Verify CPSC-accepted lab accreditation scopes for eFiling and screen CAS numbers against EU REACH SVHC, CA Prop 65, and US EPA TSCA lists via API & MCP.",
+  "categories": [
+    "MCP_SERVERS",
+    "AUTOMATION",
+    "BUSINESS"
+  ],
+  "version": "1.0",
+  "buildTag": "latest",
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 256,
+  "input": "./input_schema.json",
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "Industrial Compliance & Lab Scope Dataset",
+    "description": "Normalized CPSC eFiling lab scope evaluations and multi-region CAS chemical compliance lookups.",
+    "properties": {
+      "results": {
+        "type": "string",
+        "title": "Lab Scope & CAS Compliance Records",
+        "description": "Default dataset containing CPSC lab scope verification results and CAS multi-region compliance screenings.",
+        "template": "{{links.apiDefaultDatasetUrl}}/items"
+      }
+    }
+  },
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "views": {
+        "overview": {
+          "title": "Lab Scope & CAS Compliance Records",
+          "transformation": {
+            "fields": [
+              "record_type",
+              "action_succeed",
+              "reference_id",
+              "name_or_substance",
+              "overall_risk",
+              "full_match",
+              "eu_reach_svhc",
+              "ca_prop65",
+              "us_epa_tsca_6h_pbt",
+              "recommendation"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "record_type": { "label": "Record Type", "format": "text" },
+              "action_succeed": { "label": "Succeeded", "format": "boolean" },
+              "reference_id": { "label": "Lab ID / CAS RN", "format": "text" },
+              "name_or_substance": { "label": "Lab / Substance", "format": "text" },
+              "overall_risk": { "label": "Overall Risk", "format": "text" },
+              "full_match": { "label": "Scope Full Match", "format": "boolean" },
+              "eu_reach_svhc": { "label": "EU REACH SVHC", "format": "text" },
+              "ca_prop65": { "label": "CA Prop 65", "format": "text" },
+              "us_epa_tsca_6h_pbt": { "label": "EPA TSCA 6(h)", "format": "text" },
+              "recommendation": { "label": "Recommendation", "format": "text" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

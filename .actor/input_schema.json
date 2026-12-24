@@ -1,0 +1,79 @@
+{
+  "title": "CPSC eFiling Lab Scope & Multi-Region CAS Compliance Input",
+  "description": "Check CPSC-accepted laboratory accreditation scopes for eFiling and screen CAS Registry Numbers across EU REACH SVHC, CA Prop 65, and US EPA TSCA 6(h) PBT baseline registries.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Execution Mode",
+      "type": "string",
+      "description": "Choose 'all' to run both workflows, or target 'cpsc_lab_scope' / 'cas_multireg'.",
+      "enum": ["all", "cpsc_lab_scope", "cas_multireg"],
+      "enumTitles": [
+        "All Workflows",
+        "CPSC Lab Scope Check (cpsc-lab-scope-check)",
+        "Multi-Region CAS Lookup (cas-multireg-lookup)"
+      ],
+      "default": "all",
+      "prefill": "all",
+      "editor": "select"
+    },
+    "labQuery": {
+      "title": "CPSC Lab Search Query",
+      "type": "string",
+      "description": "Laboratory name, city, or lab ID keyword to search in the CPSC-accepted lab directory.",
+      "default": "SGS",
+      "prefill": "SGS",
+      "editor": "textfield"
+    },
+    "labCountry": {
+      "title": "Lab Country Filter",
+      "type": "string",
+      "description": "Optional country filter for CPSC lab verification (e.g., China, United States, Vietnam).",
+      "default": "",
+      "editor": "textfield"
+    },
+    "requiredScopes": {
+      "title": "Required CPSC Scope Codes",
+      "type": "array",
+      "description": "CFR / scope codes required for the product certificate (e.g., '16 CFR Part 1303', '16 CFR Part 1307', 'ASTM F963').",
+      "editor": "stringList",
+      "items": { "type": "string" },
+      "default": ["16 CFR Part 1303", "16 CFR Part 1307"],
+      "prefill": ["16 CFR Part 1303", "16 CFR Part 1307"]
+    },
+    "casNumbers": {
+      "title": "CAS Registry Numbers",
+      "type": "array",
+      "description": "CAS RNs to validate and screen (e.g., 117-81-7, 335-67-1, 68937-41-7, 7439-92-1).",
+      "editor": "stringList",
+      "items": { "type": "string" },
+      "default": ["117-81-7", "335-67-1", "68937-41-7", "7439-92-1"],
+      "prefill": ["117-81-7", "335-67-1", "68937-41-7", "7439-92-1"]
+    },
+    "enrichWithPubChem": {
+      "title": "Enrich CAS Records via PubChem",
+      "type": "boolean",
+      "description": "When enabled, resolves PubChem CID and synonyms for CAS lookups (network timeout 10s, graceful fallback).",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "dryRun": {
+      "title": "Offline / Dry-Run Mode",
+      "type": "boolean",
+      "description": "Skip outbound HTTP requests (returns explicit action_succeed: false for live lab directory checks and offline baseline data for CAS lookups).",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "maxItems": {
+      "title": "Maximum Items Per Source",
+      "type": "integer",
+      "description": "Maximum records per source (Free-tier Apify runs are capped at 5 items per source).",
+      "default": 25,
+      "prefill": 10,
+      "minimum": 1,
+      "maximum": 500
+    }
+  },
+  "required": []
+}
