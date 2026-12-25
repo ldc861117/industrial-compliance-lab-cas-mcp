@@ -36,3 +36,14 @@ npm test
 ```
 
 License: MIT
+
+---
+
+## Try Online & Inspect on Glama
+
+You can view this server on the [Glama MCP Server Directory](https://glama.ai/mcp/servers/ldc861117/industrial-compliance-lab-cas-mcp) to:
+
+- Browse all exposed MCP tools, input schemas, and quality scores
+- Test the server online before installing using [Glama MCP Inspector](https://glama.ai/mcp/inspector)
+
+[![CPSC eFiling Lab Scope Check & Multi-Region CAS Compliance MCP MCP server](https://glama.ai/mcp/servers/ldc861117/industrial-compliance-lab-cas-mcp/badges/card.svg)](https://glama.ai/mcp/servers/ldc861117/industrial-compliance-lab-cas-mcp)
