@@ -1,5 +1,7 @@
 # CPSC eFiling Lab Scope Check & Multi-Region CAS Compliance MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ldc861117-industrial-compliance-lab-cas-mcp-32a881a3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ldc861117-industrial-compliance-lab-cas-mcp-32a881a3)
+
 Apify Actor (`cpsc-efiling-labscope-cas-multireg-mcp`) and standalone stdio MCP server for two product-compliance workflows:
 
 1. **CPSC eFiling Lab Scope Check (`cpsc-lab-scope-check`, `$0.025`/event)**: Queries the CPSC-accepted laboratory directory HTML, parses lab ID, location, status, and accreditation scope codes, and flags missing scopes, inactive labs, or country mismatches.
