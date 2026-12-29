@@ -13,7 +13,7 @@
     "test": "node --test tests/parser.test.js"
   },
   "dependencies": {
-    "apify": "^3.2.6"
+    "apify": "^4.0.0"
   },
   "engines": {
     "node": ">=20.0.0"
