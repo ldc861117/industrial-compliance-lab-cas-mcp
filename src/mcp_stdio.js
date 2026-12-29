@@ -16,7 +16,15 @@ const SERVER_INFO = {
 const TOOLS = [
     {
         name: 'check_cpsc_lab_scope',
+        title: 'Check CPSC Lab Accreditation Scope',
         description: 'Search CPSC-accepted testing laboratories and verify required eFiling accreditation scope coverage.',
+        annotations: {
+            title: 'Check CPSC Lab Accreditation Scope',
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
         inputSchema: {
             type: 'object',
             properties: {
@@ -35,7 +43,15 @@ const TOOLS = [
     },
     {
         name: 'lookup_cas_multireg',
+        title: 'Lookup Multi-Region CAS Compliance',
         description: 'Validate CAS RN check digits and look up baseline compliance status across EU REACH SVHC, CA Prop 65, and US EPA TSCA 6(h) PBT.',
+        annotations: {
+            title: 'Lookup Multi-Region CAS Compliance',
+            readOnlyHint: true,
+            destructiveHint: false,
+            idempotentHint: true,
+            openWorldHint: true,
+        },
         inputSchema: {
             type: 'object',
             properties: {
