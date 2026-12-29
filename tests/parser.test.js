@@ -209,6 +209,7 @@ test('JSON configs, PPE event names, and hygiene constraints are valid', () => {
     const ppe = JSON.parse(fs.readFileSync(path.join(ACTOR_ROOT, '.actor/pay_per_event.json'), 'utf8'));
     const pkg = JSON.parse(fs.readFileSync(path.join(ACTOR_ROOT, 'package.json'), 'utf8'));
     const glama = JSON.parse(fs.readFileSync(path.join(ACTOR_ROOT, 'glama.json'), 'utf8'));
+    const server = JSON.parse(fs.readFileSync(path.join(ACTOR_ROOT, 'server.json'), 'utf8'));
 
     assert.equal(actor.name, 'cpsc-efiling-labscope-cas-multireg-mcp');
     assert.equal(actor.maxMemoryMbytes, 256);
@@ -216,7 +217,29 @@ test('JSON configs, PPE event names, and hygiene constraints are valid', () => {
     assert.equal(ppe['cpsc-lab-scope-check'].eventPriceUsd, 0.025);
     assert.equal(ppe['cas-multireg-lookup'].eventPriceUsd, 0.005);
     assert.equal(pkg.type, 'module');
-    assert.deepEqual(glama.tools.map((t) => t.name), ['check_cpsc_lab_scope', 'lookup_cas_multireg']);
+    assert.equal(glama.$schema, 'https://glama.ai/mcp/schemas/server.json');
+    assert.ok(Array.isArray(glama.maintainers) && glama.maintainers.includes('ldc861117'));
+
+    assert.equal(server.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
+    assert.equal(server.name, 'io.github.ldc861117/industrial-compliance-lab-cas-mcp');
+    assert.equal(server.version, pkg.version);
+    assert.ok(typeof server.description === 'string' && server.description.length > 0 && server.description.length <= 100);
+    assert.equal(server.repository?.url, 'https://github.com/ldc861117/industrial-compliance-lab-cas-mcp');
+
+    const mcpStdioJs = fs.readFileSync(path.join(ACTOR_ROOT, 'src/mcp_stdio.js'), 'utf8');
+    const toolsMatch = mcpStdioJs.match(/const TOOLS = (\[[\s\S]*?\n\]);/);
+    assert.ok(toolsMatch, 'TOOLS definition missing in src/mcp_stdio.js');
+    const mcpTools = new Function('return ' + toolsMatch[1] + ';')();
+    assert.deepEqual(mcpTools.map((t) => t.name), ['check_cpsc_lab_scope', 'lookup_cas_multireg']);
+    for (const tool of mcpTools) {
+        assert.ok(typeof tool.title === 'string' && tool.title.length > 0, `Missing title for tool ${tool.name}`);
+        assert.ok(tool.annotations && typeof tool.annotations === 'object', `Missing annotations for tool ${tool.name}`);
+        assert.equal(tool.annotations.title, tool.title);
+        assert.equal(tool.annotations.readOnlyHint, true);
+        assert.equal(tool.annotations.destructiveHint, false);
+        assert.equal(tool.annotations.idempotentHint, true);
+        assert.equal(tool.annotations.openWorldHint, true);
+    }
 
     const smitheryYaml = fs.readFileSync(path.join(ACTOR_ROOT, 'smithery.yaml'), 'utf8');
     assert.match(smitheryYaml, /startCommand:/);

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ldc861117/industrial-compliance-lab-cas-mcp",
+  "title": "CPSC Lab Scope & CAS Multi-Reg MCP",
+  "description": "CPSC eFiling lab accreditation & multi-region CAS chemical compliance MCP server.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/andy_lyu/cpsc-efiling-labscope-cas-multireg-mcp",
+  "repository": {
+    "url": "https://github.com/ldc861117/industrial-compliance-lab-cas-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/ldc861117/industrial-compliance-lab-cas-mcp/main/assets/logo-400x400.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "400x400"
+      ]
+    }
+  ]
+}
