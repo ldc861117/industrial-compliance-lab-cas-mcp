@@ -2,6 +2,16 @@
 
 Apify Actor (`cpsc-efiling-labscope-cas-multireg-mcp`) and standalone stdio MCP server for two product-compliance workflows:
 
+> **Quick Start — Choose Your Execution Path**
+> - **Hosted Cloud API & Dataset Export (Apify PPE — Zero Setup)**: [**Run on Apify Store →**](https://apify.com/andy_lyu/cpsc-efiling-labscope-cas-multireg-mcp?utm_source=github&utm_medium=readme&utm_campaign=p04) · `$0.025`/CPSC check, `$0.005`/CAS lookup (failed checks never charged; free trial capped at `5` records/source).
+> - **Free Local Stdio MCP (MIT)**: `npm run mcp` for single-machine IDE testing (Claude Desktop, Cursor, Cline) — requires local Node.js runtime.
+
+| Dimension | Free Local Stdio (`MIT`) | Hosted Apify Cloud PPE (`apify.com`) |
+| --- | --- | --- |
+| **Setup & Runtime** | Local Node.js process (`npm run mcp`) | Zero-install 24/7 cloud endpoint + JSON/CSV/Excel export |
+| **Best For** | Local IDE / developer verification | Automated ERP/compliance pipelines & cloud agents |
+| **Volume & Billing** | Unlimited local runs | `5` free records/source trial; pay-per-success (`$0.025` / `$0.005`) |
+
 1. **CPSC eFiling Lab Scope Check (`cpsc-lab-scope-check`, `$0.025`/event)**: Queries the CPSC-accepted laboratory directory HTML, parses lab ID, location, status, and accreditation scope codes, and flags missing scopes, inactive labs, or country mismatches.
 2. **Multi-Region CAS Compliance Lookup (`cas-multireg-lookup`, `$0.005`/event)**: Validates CAS Registry Number check digits (weighted mod-10), screens substances against a curated offline baseline covering **EU REACH SVHC**, **California Prop 65**, and **US EPA TSCA 6(h) PBT**, and optionally enriches records via PubChem PUG REST.
 
